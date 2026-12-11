@@ -81,9 +81,10 @@ a{color:inherit}
 /* top bar */
 .top{position:sticky;top:0;z-index:40;background:rgba(16,14,12,.88);backdrop-filter:blur(10px);border-bottom:1px dashed var(--line)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.brand{font-family:Anton,sans-serif;font-size:1.35rem;letter-spacing:.06em}
+.brand{display:flex;align-items:center;gap:9px;font-family:Anton,sans-serif;font-size:1.35rem;letter-spacing:.06em}
 .brand span{color:var(--fire)}
-.brand small{font-family:Caveat,cursive;font-size:1.05rem;color:var(--muted);margin-left:8px;letter-spacing:0}
+.brand small{font-family:Caveat,cursive;font-size:1.05rem;color:var(--muted);margin-left:1px;letter-spacing:0}
+.brand-art{width:34px;height:34px;flex:none;transform:rotate(-6deg)}
 .lang{display:flex;gap:2px;border:1.5px solid var(--line);border-radius:999px;padding:3px}
 .lang button{border:0;background:transparent;color:var(--muted);font:800 .82rem Archivo,sans-serif;padding:0 14px;min-height:36px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--fire);color:#1c0d05}
@@ -99,8 +100,17 @@ a{color:inherit}
 .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:56px 0 64px}
 .avail{display:inline-flex;align-items:center;gap:9px;border:1.5px dashed #6b5c48;padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .avail i{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:none;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
-.hero h1{font-size:clamp(3.4rem,9vw,6.4rem);margin:22px 0 6px}
+.name-wrap{position:relative;width:max-content;max-width:100%}
+.hero h1{position:relative;z-index:1;font-size:clamp(3.4rem,9vw,6.4rem);margin:22px 0 6px}
 .hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2.5px var(--fire)}
+/* artist easel, palette & brushes beside the name — anchored to the name's
+   own width so the canvas never covers the final D, whatever the font */
+.artist-mark{position:absolute;z-index:0;left:calc(100% - 12px);top:-34px;width:clamp(90px,8.5vw,104px);transform:rotate(5deg);filter:drop-shadow(7px 8px 0 rgba(0,0,0,.5));pointer-events:none}
+@media (max-width:840px){
+  .name-wrap{width:auto}
+  .artist-mark{left:auto;right:2px;top:-22px;width:clamp(96px,14vw,118px)}
+}
+@media (max-width:640px){.artist-mark{width:96px;top:-14px;right:0}}
 .roles{font-family:Caveat,cursive;font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700;color:var(--fire);transform:rotate(-1.6deg);transform-origin:left center;margin:10px 0 4px}
 .place{margin:12px 0 30px;color:var(--muted);font-weight:700}
 .place b{color:var(--ink)}
@@ -315,7 +325,7 @@ footer .hand{font-size:1.25rem;color:var(--ink)}
 
 <header class="top">
   <div class="wrap top-in">
-    <div class="brand">DIAR<span>.</span><small data-i="brandSub">artist &amp; worker</small></div>
+    <div class="brand">DIAR<span>.</span><svg class="brand-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4c11 0 20 8.2 20 18.4 0 6.4-4.6 9.6-10.4 9.6-3.4 0-5.6 1.5-5.6 4 0 1.8 1.2 3 1.2 4.6 0 2.2-2 3.4-5.2 3.4C13 44 4 35.4 4 24.6 4 13.2 12.8 4 24 4Z" fill="#d9a86c" stroke="#100e0c" stroke-width="2.5"/><circle cx="15" cy="15" r="4" fill="#ff5a2d"/><circle cx="26" cy="11.5" r="4" fill="#27473a"/><circle cx="35.5" cy="18" r="4" fill="#c8a165"/><circle cx="12.5" cy="26" r="4" fill="#f0e9d8"/><circle cx="30" cy="31" r="3.6" fill="#100e0c"/><path d="M44 5 27 27" stroke="#8a5a34" stroke-width="4" stroke-linecap="round"/><path d="M27 27l-4.5 6.5L29 31Z" fill="#ff5a2d" stroke="#100e0c" stroke-width="1.6" stroke-linejoin="round"/></svg><small data-i="brandSub">artist &amp; worker</small></div>
     <nav class="lang" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="nl" aria-pressed="false">NL</button>
@@ -328,7 +338,44 @@ footer .hand{font-size:1.25rem;color:var(--ink)}
   <div class="wrap hero-in">
     <div>
       <span class="avail"><i></i><span data-i="avail">Open to work</span></span>
-      <h1>Mohamed<br>Laid <em>Diar</em></h1>
+      <div class="name-wrap">
+        <svg class="artist-mark" viewBox="0 0 190 212" aria-hidden="true" focusable="false">
+          <!-- brush tucked behind the canvas -->
+          <path d="M158 8 124 66" stroke="#100e0c" stroke-width="13" stroke-linecap="round"/>
+          <path d="M158 8 124 66" stroke="#c8a165" stroke-width="7" stroke-linecap="round"/>
+          <path d="M124 66l-7 16 15-6Z" fill="#27473a" stroke="#100e0c" stroke-width="3" stroke-linejoin="round"/>
+          <!-- easel (chevalet) -->
+          <g stroke-linecap="round" fill="none">
+            <path d="M92 16 46 198M92 16l48 182M92 44v156" stroke="#100e0c" stroke-width="15"/>
+            <path d="M92 16 46 198M92 16l48 182M92 44v156" stroke="#8a5a34" stroke-width="8"/>
+            <path d="M40 140h108" stroke="#100e0c" stroke-width="14"/>
+            <path d="M40 140h108" stroke="#a06a3c" stroke-width="7"/>
+          </g>
+          <!-- canvas with a portrait sketch -->
+          <g transform="rotate(-2 94 86)">
+            <rect x="38" y="34" width="112" height="102" rx="4" fill="#f0e9d8" stroke="#100e0c" stroke-width="4"/>
+            <circle cx="122" cy="58" r="15" fill="#ff5a2d"/>
+            <circle cx="79" cy="74" r="21" fill="none" stroke="#211a12" stroke-width="4.5"/>
+            <path d="M50 126q29-28 58 0" fill="none" stroke="#211a12" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M52 48q14-8 28-2M104 112q16 6 34 0" fill="none" stroke="#c96f4a" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <rect x="80" y="22" width="26" height="14" rx="3" fill="#5c3d22" stroke="#100e0c" stroke-width="3"/>
+          <!-- colour palette -->
+          <g transform="rotate(-8 140 168)">
+            <path d="M140 132c24 0 42 15 42 33 0 12-9 18-20 18-7 0-11 3-11 8 0 3.4 2.4 5.6 2.4 8.6 0 4.2-4 6.4-10.4 6.4-21 0-39-16-39-38 0-20 15.4-36 36-36Z" fill="#d9a86c" stroke="#100e0c" stroke-width="4"/>
+            <circle cx="122" cy="152" r="8" fill="#ff5a2d"/>
+            <circle cx="143" cy="144" r="8" fill="#27473a"/>
+            <circle cx="163" cy="155" r="8" fill="#c8a165"/>
+            <circle cx="116" cy="174" r="8" fill="#f0e9d8"/>
+            <circle cx="152" cy="182" r="7" fill="#100e0c"/>
+          </g>
+          <!-- brush resting on the palette -->
+          <path d="M184 116 140 172" stroke="#100e0c" stroke-width="12" stroke-linecap="round"/>
+          <path d="M184 116 140 172" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <path d="M140 172l-9 13 14-4Z" fill="#ff5a2d" stroke="#100e0c" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <h1>Mohamed<br>Laid <em>Diar</em></h1>
+      </div>
       <div class="roles" data-i="roles">artist · painter · warehouse</div>
       <p class="place" data-i="place">◎ <b>Geel, Belgium &amp; around</b> · <b>Ede, Netherlands &amp; around</b></p>
       <div class="cta-row">
